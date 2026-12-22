@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>मुख्यपृष्ठ - पाटणकर संस्कृत वर्ग</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .marquee {
+            background: blue;
+            font-family: "Noto Serif Devanagari", serif;
+            color: #ffcc00;
+            font-size: larger;
+            padding-top: 8px;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+            align-items: center;
+            height: 32px;
+        }
+
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .mqb {
+            background: #8B0000;
+            color: white;
+            padding: 4px 10px;
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: 0.3s;
+            line-height: 1;
+            border: 1px solid #8B0000;
+            box-shadow: 0 -3px 0 #8B0000;
+            position: relative;
+            top: -5px;
+        }
+
+        .mqb:hover {
+            background: #a52a2a;
+            text-decoration: none;
+        }
+        
+        .marquee:hover span {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="/static/Images/PSCL.png" alt="वर्ग लोगो">
+        <h1 style="padding-top: 20px ;">पाटणकर संस्कृत वर्ग</h1>
+    </div>
+
+    <div class="menu">
+        <a href="{{ url_for('index') }}">मुख्यपृष्ठ</a>
+        <a href="{{ url_for('about') }}">आमच्याविषयी</a>
+        <a href="{{ url_for('courses') }}">अभ्यासक्रम</a>
+        <a href="{{ url_for('gallery') }}">गॅलरी</a>
+        <a href="{{ url_for('contact') }}">संपर्क</a>
+    </div>
+</header>
+
+<br>
+<div class="marquee">
+    <span>
+        <b style="font-size: larger;">नवीन वर्षासाठी प्रवेश सुरु झाले आहेत...!</b>
+        <img src="/static/Images/arrownew.png" height="25" width="50" style="padding-top: 10px;">
+        <a href="{{ url_for('contact') }}" class="mqb">Click Here</a>
+    </span>
+</div>
+
+<br>
+<div class="banner">
+    <div class="slider">
+        <div class="slide s1">
+            <h2>संस्कृत विषयाच्या अध्यापनातील एक विश्वसनीय नाव...!</h2>
+        </div>
+        <div class="slide s2">
+            <h2>विद्या ददाति विनयं विनयाद् याति पात्रताम् ।<br>
+            पात्रत्वात् धनमाप्नोति धनात् धर्मं ततः सुखम् ॥</h2>
+        </div>
+        <div class="slide s3">
+            <h2>उद्यमेन हि सिद्ध्यन्ति कार्याणि न मनोरथैः ।<br>
+            न हि सुप्तस्य सिंहस्य प्रविशन्ति मुखे मृगाः ॥</h2>
+        </div>
+        <div class="slide s4">
+            <h2>सत्संगति: किम् न करोति पुंसाम् ।<br>
+            संगात् संजायते कामः ॥</h2>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section">
+        <h2 style="font-size: xx-large;">सुस्वागतम् !</h2>
+        <p style="font-size: larger;" align="justify">
+            पाटणकर संस्कृत वर्गामध्ये आपले हार्दिक स्वागत आहे.<br>
+            &emsp;&emsp;&emsp;सांगली शहरातील संस्कृत विषयाचा सर्वात जुना व विश्वासार्ह क्लास म्हणून <b>पाटणकर संस्कृत वर्गा</b> ची ओळख आहे. अनेक वर्षांपासून हा वर्ग विद्यार्थ्यांना संस्कृत विषयाचे सखोल, शास्त्रीय व सुबोध मार्गदर्शन देत आहे. शालेय तसेच स्पर्धात्मक परीक्षांसाठी भक्कम पाया घालणारी ही संस्था विद्यार्थ्यांच्या यशाची खरी शिल्पकार ठरली आहे. आतापर्यंत १०० पैकी १०० गुण मिळवणारे १५० हून अधिक विद्यार्थी या वर्गाने घडवले आहेत. उत्कृष्ट निकालाची उज्ज्वल परंपरा हीच या संस्थेची खरी ओळख आहे. दरवर्षी अनेक विद्यार्थी गुणवत्ता यादीत स्थान मिळवून वर्गाचे नाव अभिमानाने उज्ज्वल करतात. अनुभवी व तज्ज्ञ शिक्षकवर्ग, सोप्या व समजण्यासारख्या अध्यापन पद्धती, नियमित चाचण्या व सराव पेपर, वैयक्तिक मार्गदर्शन आणि विद्यार्थ्यांवरील विशेष लक्ष हे या वर्गाचे वैशिष्ट्ये आहेत. प्रत्येक विद्यार्थ्याच्या क्षमतेनुसार त्याला योग्य दिशा देण्यावर येथे भर दिला जातो. संस्कृत व्याकरण, भाषांतर, निबंधलेखन व पाठांतर यांवर विशेष सराव घेतला जातो. शिस्तबद्ध वातावरण, मर्यादित विद्यार्थीसंख्या व सकारात्मक प्रेरणादायी वातावरण यामुळे विद्यार्थ्यांमध्ये आत्मविश्वास वाढतो. केवळ गुण मिळवणे हा उद्देश नसून संस्कृत भाषेची आवड आणि संस्कृतीची जाणीव निर्माण करणे हे वर्गाचे ध्येय आहे.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section">
+        <div class="gallery">
+            <img src="/static/Images/pravesh.png" alt="प्रवेश">
+            <img src="/static/Images/pravesh2.png" alt="प्रवेश2">
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919420214779"
+   class="whatsapp-button"
+   target="_blank"
+   title="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<footer>
+    © २०२६ पाटणकर संस्कृत वर्ग | सर्व हक्क राखीव&emsp;&emsp;
+    Developed By : Soham Watve and Team
+</footer>
+
+</body>
+</html>
