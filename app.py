@@ -1,20 +1,44 @@
 from flask import Flask, render_template, request, redirect, flash
 import sqlite3
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "database.db")
 
 app = Flask(__name__)
-import os
 
 app.secret_key = os.environ.get("SECRET_KEY", "temporary-local-key")
 
 # Database connection
 def get_db_connection():
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
 
     conn.row_factory = sqlite3.Row
 
     return conn
 
+def init_db():
+    conn = sqlite3.connect(DATABASE)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS admission_applications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT NOT NULL,
+            school_name TEXT NOT NULL,
+            board TEXT NOT NULL,
+            standard TEXT NOT NULL,
+            contact_number TEXT NOT NULL,
+            email TEXT NOT NULL,
+            message TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+init_db()
 
 # Create database table
 def create_table():
