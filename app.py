@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request, redirect, flash
+import csv
+import io
 import sqlite3
 import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -192,7 +194,98 @@ def submit_admission():
     flash("आपला प्रवेश अर्ज यशस्वीरित्या जमा झाला आहे!")
 
     return redirect("/contact")
+# Admin login
+@app.route("/admin", methods=["GET", "POST"])
+def admin_login():
 
+    if request.method == "POST":
+
+        password = request.form.get("password", "")
+
+        if password == os.environ.get("ADMIN_PASSWORD") and os.environ.get("ADMIN_PASSWORD"):
+
+            session["admin_logged_in"] = True
+            return redirect("/admin/dashboard")
+
+        flash("चुकीचा पासवर्ड!")
+
+    return render_template("admin_login.html")
+
+# Admin dashboard
+@app.route("/admin/dashboard")
+def admin_dashboard():
+
+    if not session.get("admin_logged_in"):
+        return redirect("/admin")
+
+    conn = get_db_connection()
+
+    applications = conn.execute("""
+        SELECT * FROM admission_applications
+        ORDER BY id DESC
+    """).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_dashboard.html",
+        applications=applications
+    )
+
+# Download admission records
+@app.route("/admin/download")
+def admin_download():
+
+    if not session.get("admin_logged_in"):
+        return redirect("/admin")
+
+    conn = get_db_connection()
+
+    applications = conn.execute("""
+        SELECT * FROM admission_applications
+        ORDER BY id DESC
+    """).fetchall()
+
+    conn.close()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+
+    writer.writerow([
+        "ID", "Full Name", "School", "Board",
+        "Standard", "Contact", "Email",
+        "Message", "Date"
+    ])
+
+    for row in applications:
+        writer.writerow([
+            row["id"],
+            row["full_name"],
+            row["school_name"],
+            row["board"],
+            row["standard"],
+            row["contact_number"],
+            row["email"],
+            row["message"],
+            row["created_at"]
+        ])
+
+    return Response(
+        "\ufeff" + output.getvalue(),
+        mimetype="text/csv",
+        headers={
+            "Content-Disposition":
+            "attachment; filename=admission_records.csv"
+        }
+    )
+
+# Admin logout
+@app.route("/admin/logout")
+def admin_logout():
+
+    session.pop("admin_logged_in", None)
+
+    return redirect("/admin")
 
 if __name__ == "__main__":
 
