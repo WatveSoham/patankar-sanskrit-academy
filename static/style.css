@@ -384,7 +384,99 @@ footer {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+@media screen and (max-width: 992px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 100%;
+    }
+
+}
+
+/* Mobile phones */
+@media screen and (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    header {
+        height: auto;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    section {
+        padding: 20px 12px;
+    }
+
+}
+
+/* Small mobile phones */
+@media screen and (max-width: 480px) {
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+}
+
+/*@media (max-width: 768px) {
     header {
         flex-direction: column;
         text-align: center;
@@ -403,7 +495,7 @@ footer {
     .banner h2 {
         font-size: 1.6rem;
     }
-}
+}*/
 
 @font-face {
   font-family: Noto Serif Devanagari; /* set name */
