@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Admission Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background: #f7f4f4;
+        }
+
+        h2 {
+            color: maroon;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            padding: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 900px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: maroon;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            background: maroon;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            margin: 10px 5px 10px 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Patankar Sanskrit Academy</h2>
+
+    <h3>Admission Applications</h3>
+
+    <a href="/admin/download">Download Excel-Compatible CSV</a>
+
+    <a href="/admin/logout">Logout</a>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>School</th>
+                <th>Board</th>
+                <th>Standard</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date</th>
+            </tr>
+
+            {% for app in applications %}
+
+            <tr>
+                <td>{{ app.id }}</td>
+                <td>{{ app.full_name }}</td>
+                <td>{{ app.school_name }}</td>
+                <td>{{ app.board }}</td>
+                <td>{{ app.standard }}</td>
+                <td>{{ app.contact_number }}</td>
+                <td>{{ app.email }}</td>
+                <td>{{ app.message }}</td>
+                <td>{{ app.created_at }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% if not applications %}
+            <p>No admission applications found.</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
