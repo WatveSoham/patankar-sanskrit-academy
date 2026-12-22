@@ -1,0 +1,411 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    background: #f5f5f5;
+    line-height: 1.6;
+    padding-bottom: 100px;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #8B0000, #b22222);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 1%;
+    flex-wrap: wrap;
+    font-family: "Noto Serif Devanagari", serif;
+    vertical-align: center;
+    /*position: sticky;*/
+    top: 0;
+    width: 100%;
+}
+
+.logo-area {
+    display:inline-flex ;
+    align-items: center;
+    font-size: larger;
+    text-shadow: 2px 2px 5px black;
+}
+
+.logo-area img {
+    height: 60px;
+    margin-right: 15px;
+    padding-left: 10px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    margin-right: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: larger;
+    padding-top: 35px;
+    text-shadow: 2px 2px 5px black;    
+}
+
+.menu a:hover {
+    text-decoration: none;
+    color: #ffcc00;
+}
+
+/* Banner */
+.banner {
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('banner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;    
+    font-family: "Noto Serif Devanagari", serif;
+    overflow: hidden;
+}
+
+/* Dark overlay */
+.slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.slide h2 {
+    position: relative;
+    z-index: 2;
+    text-shadow: 2px 2px 5px black;
+}
+
+.banner h2 {
+    font-size: 2.5rem;
+    animation: fadeIn 1s ease-in-out;
+    text-shadow: 2px 2px 5px black;
+}
+
+@keyframes zoomEffect {
+    from { background-size: 100%; }
+    to { background-size: 110%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slider {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    animation: slideShow 14s infinite;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    color: white;
+    font-size: 2.2rem;
+    padding: 20px;
+
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Images */
+.s1 {
+    background-image: url('banner-2.jpeg');
+}
+
+.s2 {
+    background-image: url('banner.png');
+}
+
+.s3 {
+    background-image: url('banner-3.jpeg');
+}
+
+.s4 {
+    background-image: url('banner-4.jpeg');
+}
+
+/* Animation */
+@keyframes slideShow {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(0); }
+
+    25% { transform: translateX(-100%); }
+    45% { transform: translateX(-100%); }
+
+    50% { transform: translateX(-200%); }
+    70% { transform: translateX(-200%); }
+
+    75% { transform: translateX(-300%); }
+    95% { transform: translateX(-300%); }
+
+    100% { transform: translateX(0); }
+}
+
+/* Content */
+.container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 40px auto;
+}
+
+.section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    font-family: "Noto Serif Devanagari", serif;
+    width: 100%;
+}
+
+.course-list {
+    list-style: none;
+    width: 100%;
+    padding: 0;
+}
+
+.course-list li {
+    margin-bottom: 10px;
+}
+
+/* Hide radio */
+.course-list input {
+    display: none;
+}
+
+/* Label */
+.course-list label {
+    display: block;
+    background: #f2f2f2;
+    padding: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Hidden content */
+.course-list .content {
+    max-height: 0;
+    overflow: hidden;
+    background: #fafafa;
+    padding: 0 10px;
+    transition: max-height 0.5s ease;
+    border-left: 3px solid #888;
+}
+
+/* Show content (FIXED) */
+.course-list input:checked + label + .content {
+    max-height: 1000px;   /* IMPORTANT */
+    padding: 10px 12px;
+}
+
+
+.course-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.course-box {
+    width: 48%;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    overflow: hidden; /* ADD THIS */
+}
+
+/* make list full width inside box */
+.course-box .course-list {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .course-box {
+        width: 100%;
+    }
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Form */
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background: #8B0000;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #b22222;
+}
+
+
+.course-list {
+    list-style: none;
+    width: 25%;
+    margin: auto;
+    padding: 0;
+    text-align: center;
+}
+
+.course-list li {
+    margin-bottom: 10px;
+}
+
+/* Hide checkbox */
+.course-list input {
+    display: none;
+}
+
+/* Label styling (clickable heading) */
+.course-list label {
+    display: block;
+    background: #f2f2f2;
+    padding: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.course-list label:hover {
+    background: #ddd;
+}
+
+/* Hidden content */
+.course-list .content {
+    max-height: 0;
+    overflow: hidden;
+    background: #fafafa;
+    padding: 0 10px;
+    transition: max-height 0.4s ease;
+    border-left: 3px solid #888;
+}
+
+/* Show content when clicked */
+.course-list input:checked + label + .content {
+    max-height: 200px;
+    padding: 10px 12px;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: white;
+    text-align: right;
+    padding: 8px 40px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    font-family: "Noto Serif Devanagari", serif;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-button {
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.1);
+    background-color: #128C7E;
+}
+
+.whatsapp-button img {
+    width: 38px;
+    height: 38px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu {
+        margin-top: 10px;
+    }
+
+    .menu a {
+        display: inline;
+        margin: 10px 0;
+        margin-left: 20px;
+    }
+
+    .banner h2 {
+        font-size: 1.6rem;
+    }
+}
+
+@font-face {
+  font-family: Noto Serif Devanagari; /* set name */
+  src: url(font\NotoSerifDevanagari-VariableFont_wdth,wght.ttf); /* url of the font */
+}
