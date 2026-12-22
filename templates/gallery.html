@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>गॅलरी</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="/static/Images/PSCL.png" alt="वर्ग लोगो">
+        <h1 style="padding-top: 20px ;">पाटणकर संस्कृत वर्ग</h1>
+    </div>
+
+    <div class="menu">
+        <a href="{{ url_for('index') }}">मुख्यपृष्ठ</a>
+        <a href="{{ url_for('about') }}">आमच्याविषयी</a>
+        <a href="{{ url_for('courses') }}">अभ्यासक्रम</a>
+        <a href="{{ url_for('gallery') }}">गॅलरी</a>
+        <a href="{{ url_for('contact') }}">संपर्क</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section">
+        <center><h2>वार्षिक पारितोषिक वितरण समारंभ</h2></center><br>
+        <div class="gallery">
+            <img src="/static/Images/result-11.jpeg" alt="कार्यक्रम 1">
+            <img src="/static/Images/result-12.jpeg" alt="कार्यक्रम 2">
+            <img src="/static/Images/result-14.jpg" alt="कार्यक्रम 3">
+            <img src="/static/Images/result-2.jpeg" alt="कार्यक्रम 4">
+        </div><br>
+        <div class="gallery">
+            <img src="/static/Images/result-3.jpeg" alt="कार्यक्रम 5">
+            <img src="/static/Images/result.png" alt="कार्यक्रम 6">
+            <img src="/static/Images/result-8.jpeg" alt="कार्यक्रम 7">
+        </div>
+    </div>
+    <div class="section">
+        <center><h2>मार्गदर्शन सत्र</h2></center><br>
+        <div class="gallery">
+            <img src="/static/Images/result-4.png" alt="कार्यक्रम 8">
+            <img src="/static/Images/result-5.png" alt="कार्यक्रम 9">
+            <img src="/static/Images/result-15.jpeg" alt="कार्यक्रम 10">
+       </div>
+    </div>
+    <div class="section">
+        <center><h2>परीक्षेसाठी विशेष मार्गदर्शन सत्र</h2></center><br>
+        <div class="gallery">
+            <img src="/static/Images/result-6.png" alt="कार्यक्रम 11">
+            <img src="/static/Images/result-7.png" alt="कार्यक्रम 12">
+            <img src="/static/Images/result-9.png" alt="कार्यक्रम 13">
+            <img src="/static/Images/result-10.png" alt="कार्यक्रम 14">
+       </div><br>
+        <div class="gallery">
+            <img src="/static/Images/result-16.jpeg" alt="कार्यक्रम 15">
+            <img src="/static/Images/result-17.jpeg" alt="कार्यक्रम 16">
+            <img src="/static/Images/result-19.jpeg" alt="कार्यक्रम 17">
+            <img src="/static/Images/result-18.jpeg" alt="कार्यक्रम 18">
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919420214779"
+   class="whatsapp-button"
+   target="_blank"
+   title="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<footer>
+    © २०२६ पाटणकर संस्कृत वर्ग | सर्व हक्क राखीव&emsp;&emsp;
+    Developed By : Soham Watve and Team
+</footer>
+
+</body>
+</html>

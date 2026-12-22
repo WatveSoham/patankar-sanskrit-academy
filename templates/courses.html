@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>अभ्यासक्रम</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        li:hover{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="/static/Images/PSCL.png" alt="वर्ग लोगो">
+        <h1 style="padding-top: 20px ;">पाटणकर संस्कृत वर्ग</h1>
+    </div>
+
+    <div class="menu">
+        <a href="{{ url_for('index') }}">मुख्यपृष्ठ</a>
+        <a href="{{ url_for('about') }}">आमच्याविषयी</a>
+        <a href="{{ url_for('courses') }}">अभ्यासक्रम</a>
+        <a href="{{ url_for('gallery') }}">गॅलरी</a>
+        <a href="{{ url_for('contact') }}">संपर्क</a>
+    </div>
+</header>
+<div class="container" style="font-family: Noto Serif Devanagari, serif;">
+    <div class="course-wrapper">
+        <!-- SSC -->
+        <div class="course-box">
+            <center><h1><u>SSC अभ्यासक्रम</u></h1></center><br>
+            <ul class="course-list">
+                <li>
+                    <input type="radio" name="ssc" id="c1">
+                    <label for="c1"><b>इयत्ता ८ वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• चित्रपदकोष</p>
+                        <p>• समय (घड्याळ, वार)</p>
+                        <p>• १-५० संख्या आणि वर्णमाला (बाराखडी)</p>
+                        <p>• मूलभूत व्याकरण</p>
+                        <p>• गद्य आणि पद्य (सुभाषिते)</p>
+                        <p>• लेखनकौशल (निबंध आणि संस्कृत अनुवाद)</p>
+                        <p>• अमरकोष</p>
+                    </div>
+                </li>
+                <li>
+                    <input type="radio" name="ssc" id="c2">
+                    <label for="c2"><b>इयत्ता ९ वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• चित्रपदकोष</p>
+                        <p>• १-१०० संख्या</p>
+                        <p>• समय (घड्याळ)</p>
+                        <p>• अतिरिक्त मूलभूत व्याकरण</p>
+                        <p>• पठित गद्य आणि पद्य (सुभाषिते) आणि अपठित गद्य आणि पद्य</p>
+                        <p>• लेखनकौशल (निबंध, संस्कृत अनुवाद आणि उपपदविभक्ति [अव्यय आणि धातू])</p>
+                        <p>• अमरकोष</p>
+                    </div>
+                </li>
+                <li>
+                    <input type="radio" name="ssc" id="c3">
+                    <label for="c3"><b>इयत्ता १० वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• चित्रपदकोष</p>
+                        <p>• १-१०० संख्या</p>
+                        <p>• समय (घड्याळ)</p>
+                        <p>• व्याकरण (इयत्ता ८ वी आणि ९ वी)</p>
+                        <p>• पठित गद्य आणि पद्य (सुभाषिते) आणि अपठित गद्य आणि पद्य</p>
+                        <p>• लेखनकौशल (निबंध, संस्कृत अनुवाद आणि उपपदविभक्ति [अव्यय आणि धातू])</p>
+                        <p>• अमरकोष</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- CBSE -->
+        <div class="course-box">
+            <center><h1><u>CBSE अभ्यासक्रम</u></h1></center><br>
+            <ul class="course-list">
+                <li>
+                    <input type="radio" name="cbse" id="c6">
+                    <label for="c6"><b>इयत्ता ६ वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• वर्णमाला (बाराखडी)</p>
+                        <p>• १-४० संख्या</p>
+                        <p>• व्याकरण (लिंग, वचन, शब्दरूपे, लकार)</p>
+                        <p>• पठित गद्य आणि पद्य (सुभाषिते) आणि अपठित गद्य आणि पद्य</p>
+                        <p>• लेखनकौशल (चित्रवर्णन, संस्कृत अनुवाद)</p>
+                    </div>
+                </li>
+                <li>
+                    <input type="radio" name="cbse" id="c7">
+                    <label for="c7"><b>इयत्ता ७ वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• १-५० संख्या</p>
+                        <p>• व्याकरण (लिंग, वचन, शब्दरूपे, लकार, कारक परिचय)</p>
+                        <p>• पठित गद्य आणि पद्य (सुभाषिते) आणि अपठित गद्य आणि पद्य</p>
+                        <p>• लेखनकौशल (चित्रवर्णन, संस्कृत अनुवाद, अशुद्धी संशोधन)</p>
+                    </div>
+                </li>
+                <li>
+                    <input type="radio" name="cbse" id="c8">
+                    <label for="c8"><b>इयत्ता ८ वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• ५१-१०० संख्या</p>
+                        <p>• व्याकरण (लिंग, वचन, शब्दरूपे, लकार, कारक परिचय, संधी, प्रत्यय)</p>
+                        <p>• पठित गद्य आणि पद्य (सुभाषिते) आणि अपठित गद्य आणि पद्य</p>
+                        <p>• लेखनकौशल (चित्रवर्णन, संस्कृत अनुवाद, अशुद्धी संशोधन)</p>
+                    </div>
+                </li>
+                <li>
+                    <input type="radio" name="cbse" id="c9">
+                    <label for="c9"><b>इयत्ता ९ वी संस्कृत ▼</b></label>
+                    <div class="content">
+                        <p>• १-१०० संख्या</p>
+                        <p>• व्याकरण (लिंग, वचन, शब्दरूपे, लकार, कारक परिचय, संधी, प्रत्यय)</p>
+                        <p>• पठित गद्य आणि पद्य (सुभाषिते) आणि अपठित गद्य आणि पद्य</p>
+                        <p>• लेखनकौशल (चित्रवर्णन, संस्कृत अनुवाद, अशुद्धी संशोधन, पत्र)</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919420214779"
+   class="whatsapp-button"
+   target="_blank"
+   title="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<footer>
+    © २०२६ पाटणकर संस्कृत वर्ग | सर्व हक्क राखीव&emsp;&emsp;
+    Developed By : Soham Watve and Team
+</footer>
+
+</body>
+</html>

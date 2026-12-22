@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>संपर्क</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    background: #f5f5f5;
+    line-height: 1.6;
+    padding-bottom: 100px;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #8B0000, #b22222);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 1%;
+    flex-wrap: wrap;
+    font-family: "Noto Serif Devanagari", serif;
+    vertical-align: center;
+    /*position: sticky;*/
+    top: 0;
+    width: 100%;
+}
+
+.logo-area {
+    display:inline-flex ;
+    align-items: center;
+    font-size: larger;
+    text-shadow: 2px 2px 5px black;
+}
+
+.logo-area img {
+    height: 60px;
+    margin-right: 15px;
+    padding-left: 10px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    margin-right: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: larger;
+    padding-top: 35px;
+    text-shadow: 2px 2px 5px black;    
+}
+
+.menu a:hover {
+    text-decoration: none;
+    color: #ffcc00;
+}
+
+/* Content */
+.container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 40px auto;
+}
+
+.section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    font-family: "Noto Serif Devanagari", serif;
+    width: 100%;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background: #8B0000;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #b22222;
+}
+
+/* Dropdown styling */
+form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 16px;
+    font-family: "Noto Serif Devanagari", serif;
+    cursor: pointer;
+
+    /* Remove default arrow */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* Custom arrow */
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%238B0000' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 25px;
+}
+
+/* Row with 2 fields */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+/* Each field */
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputs full width */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: white;
+    text-align: right;
+    padding: 8px 40px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    font-family: "Noto Serif Devanagari", serif;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-button {
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.1);
+    background-color: #128C7E;
+}
+
+.whatsapp-button img {
+    width: 38px;
+    height: 38px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu {
+        margin-top: 10px;
+    }
+
+    .menu a {
+        display: inline;
+        margin: 10px 0;
+        margin-left: 20px;
+    }
+
+    .banner h2 {
+        font-size: 1.6rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="/static/Images/PSCL.png" alt="वर्ग लोगो">
+        <h1 style="padding-top: 20px ;">पाटणकर संस्कृत वर्ग</h1>
+    </div>
+
+    <div class="menu">
+        <a href="{{ url_for('index') }}">मुख्यपृष्ठ</a>
+        <a href="{{ url_for('about') }}">आमच्याविषयी</a>
+        <a href="{{ url_for('courses') }}">अभ्यासक्रम</a>
+        <a href="{{ url_for('gallery') }}">गॅलरी</a>
+        <a href="{{ url_for('contact') }}">संपर्क</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section">
+        <h2>प्रवेश अर्ज</h2>
+
+{% with messages = get_flashed_messages() %}
+
+    {% for message in messages %}
+
+        <p style="color:green; font-weight:bold;">
+            {{ message }}
+        </p>
+
+    {% endfor %}
+
+{% endwith %}
+
+        <form action="/submit-admission" method="POST">
+
+    <div class="form-row">
+        <div class="form-group">
+            <label>पूर्ण नाव:</label>
+            <input type="text" name="full_name" placeholder="Full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>शाळेचे नाव:</label>
+            <input type="text" name="school_name" placeholder="School name" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label>बोर्ड:</label>
+            <select name="board" required>
+                <option value="" disabled selected>Select Board</option>
+                <option value="SSC">SSC</option>
+                <option value="CBSE">CBSE</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>इयत्ता:</label>
+            <select name="standard" required>
+                <option value="" disabled selected>Select Standard</option>
+                <option value="6 वी">६ वी</option>
+                <option value="7 वी">७ वी</option>
+                <option value="8 वी">८ वी</option>
+                <option value="9 वी">९ वी</option>
+                <option value="10 वी">१० वी</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label>दूरध्वनी क्रमांक:</label>
+            <input type="tel" name="contact_number" placeholder="Contact Number" required>
+        </div>
+
+        <div class="form-group">
+            <label>ईमेल:</label>
+            <input type="email" name="email" placeholder="abc@gmail.com" required>
+        </div>
+    </div>
+
+    <!-- FULL WIDTH TEXTAREA -->
+    <div class="form-group">
+        <label name="message">संदेश:</label>
+        <textarea name="message" rows="4"></textarea>
+    </div>
+
+    <button type="submit">सबमिट करा</button>
+
+</form>
+    </div>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919420214779"
+   class="whatsapp-button"
+   target="_blank"
+   title="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<footer>
+        © २०२६ पाटणकर संस्कृत वर्ग | सर्व हक्क राखीव&emsp;&emsp;
+        Developed By : Soham Watve and Team&emsp;&emsp;&emsp;
+
+    संपर्क: info@patankarsanskrit.org | दूरध्वनी: 1234567890
+</footer>
+
+</body>
+</html>

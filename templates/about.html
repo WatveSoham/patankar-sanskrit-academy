@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>आमच्याविषयी</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .result-section{
+    width:100%;
+}
+
+.result-container{
+    width:100%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+}
+
+/* Left Side */
+.result-table{
+    width:50%;
+    text-align:center;
+}
+
+/* Table Styling */
+.result-table table{
+    margin:auto;
+    border-collapse:collapse;
+}
+
+.result-table th,
+.result-table td{
+    border:1px solid #000;
+    padding:8px 15px;
+}
+
+/* Right Side */
+.result-image{
+    width:50%;
+    text-align:center;
+}
+
+.result-image img{
+    width:100%;
+    height: 400px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.result-image img{
+    max-width:100%;
+    height:auto;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Responsive Layout */
+@media (max-width:768px){
+
+    .result-container{
+        flex-direction:column;
+    }
+
+    .result-table,
+    .result-image{
+        width:100%;
+    }
+
+    .result-image{
+        margin-top:30px;
+    }
+
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="/static/Images/PSCL.png" alt="वर्ग लोगो">
+        <h1 style="padding-top: 20px ;">पाटणकर संस्कृत वर्ग</h1>
+    </div>
+
+    <div class="menu">
+        <a href="{{ url_for('index') }}">मुख्यपृष्ठ</a>
+        <a href="{{ url_for('about') }}">आमच्याविषयी</a>
+        <a href="{{ url_for('courses') }}">अभ्यासक्रम</a>
+        <a href="{{ url_for('gallery') }}">गॅलरी</a>
+        <a href="{{ url_for('contact') }}">संपर्क</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section">
+        <h2 style="font-size: xx-large;">आमच्याविषयी</h2>
+        <p style="font-size: larger;" align="justify">
+            &emsp;&emsp;&emsp;पाटणकर संस्कृत वर्ग हा संस्कृत विषयाच्या गुणवत्तापूर्ण अध्यापनासाठी समर्पित आणि विश्वासार्ह वर्ग आहे. अनेक वर्षांची उज्ज्वल परंपरा जपत आम्ही विद्यार्थ्यांना संस्कृत विषय सुलभ, रंजक आणि गुणांमध्ये उत्कृष्ट यश मिळवून देणाऱ्या पद्धतीने शिकवतो. आमच्या मार्गदर्शनाखाली आजपर्यंत शेकडो विद्यार्थ्यांनी उत्तम गुण मिळवून शाळा व पालकांचा अभिमान वाढवला आहे.<br>
+            &emsp;&emsp;&emsp;आमच्याकडे अनुभवी व समर्पित शिक्षकवृंद, नियोजित अभ्यासक्रम, नियमित चाचण्या, वैयक्तिक मार्गदर्शन आणि निकालकेंद्रित अध्यापन पद्धती यांवर विशेष भर दिला जातो. प्रत्येक विद्यार्थ्याची क्षमता ओळखून त्याला योग्य दिशा देणे हे आमचे ध्येय आहे. केवळ परीक्षेपुरते शिक्षण न देता संस्कृत भाषेची गोडी निर्माण करणे आणि भारतीय संस्कृतीची जाण वाढवणे हाही आमचा मुख्य उद्देश आहे.<br>
+            &emsp;&emsp;&emsp;<b>आम्ही आता या वर्षापासून सर्वांसाठी गीता वर्ग, सुभाषित वर्ग इत्यादी सारखे अभ्यासक्रमाव्यतिरिक्त ज्ञान देणारे जादाचे वर्ग सुरु करत आहोत. हे वर्ग पूर्णपणे online स्वरूपाचे असतील आणि या वर्गांची फी अत्यंत माफक असेल.</b><br>
+            “संस्कृत ही केवळ भाषा नाही, तर संस्कारांची परंपरा आहे” या विश्वासाने आम्ही विद्यार्थ्यांच्या सर्वांगीण विकासासाठी कटिबद्ध आहोत.
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section">
+<section class="result-section">
+<div class="result-container">
+
+        <!-- Left Side : Table -->
+        <div class="result-table" style="align-items: center;">
+            <h2 style="font-size: xx-large;">आतापर्यंतचा आमचा निकाल</h2>
+            <p style="font-size: large;">(१००/१०० गुण मिळवणाऱ्या विद्यार्थ्यांची संख्या)</p>
+
+            <table style="font-size: large;">
+            <tr>
+                <th>वर्ष</th>
+                <th>एकूण विद्यार्थी</th>
+            </tr>
+            <tr>
+                <td>२०१५-१६</td>
+                <td>११ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०१६-१७</td>
+                <td>१७ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०१७-१८</td>
+                <td>११ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०१८-१९</td>
+                <td>१३ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०१९-२०</td>
+                <td>२६ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०२१-२२</td>
+                <td>२१ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०२२-२३</td>
+                <td>१९ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०२३-२४</td>
+                <td>२१ विद्यार्थी</td>
+            </tr>
+            <tr>
+                <td>२०२४-२५</td>
+                <td>२२ विद्यार्थी</td>
+            </tr>
+        </table>
+        </div>
+        <!-- Right Side : Image -->
+        <div class="result-image">
+            <img src="/static/Images/result.png" alt="Students Result" style="box-shadow: 0 0 10px 5px rgba(0,0,0,0.5);">
+        </div>
+
+</div>
+
+</section>
+    </div>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919420214779"
+   class="whatsapp-button"
+   target="_blank"
+   title="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<footer>
+    © २०२६ पाटणकर संस्कृत वर्ग | सर्व हक्क राखीव&emsp;&emsp;
+    Developed By : Soham Watve and Team
+</footer>
+
+</body>
+</html>
